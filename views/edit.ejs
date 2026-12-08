@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Grocery List App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+TAS+Beginner:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css"
+        integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <section class="grocery-container">
+        <h2>Edit Shopping List Item</h2>
+        <section class="grocery">
+            <ul class="grocery">
+                <% GroceryItems.forEach(details=> { %>
+                    <% if (details._id==idTask) { %>
+                        <li class="grocery-list-item">
+                            <form action="/edit/<%= details._id %>" method="POST">
+                                <input type="text" value="<%= details.item %>" name="item" required>
+                                <input type="text" value= "<%= details.store %>" name="store">
+                                <button type="submit" class="confirm">Confirm</button>
+                                <a href="/" class="cancel">Cancel</a>
+                            </form>
+                        </li>
+                    <% } else { %>
+                        <li class="grocery-list-item">
+                            <div class="grocery-list-item-name">
+                                <%= details.item %>
+                            </div>
+                            <div class="grocery-list-item-store">
+                                <%= details.store %>
+                            </div>
+                            <button type ="button" class= "purchased" data-id= "<%= details._id %>" >
+                                <span class="fas fa-check"></span>
+                            </button>
+                            <a href="/edit/<%= details._id %>" class="edit">    <span class="fas fa-times"></span>
+                            </a>
+                            <button type="button" class= "remove" data-id="<%= details._id %>"> 
+                                <span class="fas fa-edit"></span>
+                            </button>
+                        </li>
+                    <% } %>
+                <% }) %>
+            </ul>
+        </section>
+    </section>
+
+    <script src="/main.js"></script>
+</body>
